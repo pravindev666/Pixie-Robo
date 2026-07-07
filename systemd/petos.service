@@ -1,0 +1,25 @@
+[Unit]
+Description=PetOS Desktop Companion
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=petos
+WorkingDirectory=/opt/petos
+ExecStart=/usr/bin/python3 /opt/petos/main.py
+Restart=always
+RestartSec=5
+# Watchdog: main.py should call sd_notify(WATCHDOG=1) periodically once
+# implemented; until then Restart=always covers hard crashes.
+WatchdogSec=30
+
+# Keep resource usage bounded on the 2GB RAM device
+MemoryMax=1200M
+CPUWeight=80
+
+StandardOutput=append:/opt/petos/logs/petos.log
+StandardError=append:/opt/petos/logs/petos_error.log
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,20 @@
+# Pixie-Robo OS — Python Dependencies
+# Core
+pyyaml
+pydantic
+fastapi
+uvicorn[standard]
+websockets
+
+# Hardware — Camera & Vision (offline face detection)
+opencv-python<5.0.0
+
+# Hardware — Offline Voice (Vosk STT, no internet needed)
+vosk
+pyaudio
+
+# Scheduling
+apscheduler
+
+# Testing
+pytest

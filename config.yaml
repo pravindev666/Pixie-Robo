@@ -1,0 +1,44 @@
+system:
+  name: "Pixie-Robo"
+  version: "4.0.0"
+  environment: "production"
+  tick_interval_ms: 500  # 2 Hz life loop (conservative for Atom CPU)
+
+api:
+  host: "127.0.0.1"
+  port: 8420
+
+database:
+  db_path: "database/pixie.db"
+
+logging:
+  log_dir: "logs"
+  level: "INFO"
+
+personality:
+  mood_decay_rate: 0.05
+  energy_decay_rate: 0.02
+
+# LT777 Hardware Configuration
+hardware:
+  camera:
+    device: 0           # /dev/video0 (front camera)
+    width: 320
+    height: 240
+    fps: 5              # Conservative for Atom x5
+  voice:
+    model_path: "models/vosk-small-en"
+    sample_rate: 16000
+  display:
+    orientation: "landscape"
+    width: 1280
+    height: 800
+    target_fps: 30      # Cap frontend rendering for CPU safety
+
+# Companion Care Intervals (seconds)
+companion:
+  water_reminder: 2700    # 45 minutes
+  break_reminder: 5400    # 90 minutes
+  eyestrain_reminder: 1200 # 20 minutes (20-20-20 rule)
+  sleep_warning_hour: 23   # 11 PM
+  work_hours_check: 7200   # 2 hours

@@ -1,0 +1,6 @@
+{
+  "name": "Pixie-Robo Desktop Companion",
+  "description": "An ultra-high performance vector-based living desktop companion featuring a fully responsive animation engine, modular character components, and developer metrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
